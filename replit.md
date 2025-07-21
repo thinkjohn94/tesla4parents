@@ -1,0 +1,93 @@
+# Tesla4Parents - Family-Focused Tesla Website
+
+## Overview
+
+Tesla4Parents is a content-focused website designed to help families make informed decisions about Tesla ownership. The site provides safety guides, ownership tips, educational content for kids, and the latest EV trends - all tailored specifically for parents and families.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+The application follows a modern full-stack architecture with a clear separation between client and server:
+
+**Frontend**: React-based SPA with TypeScript, built using Vite
+**Backend**: Express.js server with TypeScript support
+**Database**: PostgreSQL with Drizzle ORM
+**Styling**: Tailwind CSS with shadcn/ui component library
+**State Management**: TanStack Query for server state management
+**Routing**: Wouter for client-side routing
+
+## Key Components
+
+### Frontend Architecture
+- **React + TypeScript**: Modern React setup with full TypeScript support
+- **Vite Build System**: Fast development and optimized production builds
+- **Component System**: shadcn/ui components for consistent UI/UX
+- **Responsive Design**: Mobile-first approach with Tailwind CSS
+- **SEO Optimization**: Custom SEO component for meta tags and analytics
+
+### Backend Architecture
+- **Express.js Server**: RESTful API server with TypeScript
+- **Modular Structure**: Separate route handlers and storage layer
+- **Development Tools**: Hot reload with Vite integration
+- **Error Handling**: Centralized error handling middleware
+
+### Content Management
+- **Static Pages**: Six main content areas (Home, Safety Guides, Ownership Tips, Kid Education, Trends & News, About, Contact)
+- **SEO-Optimized**: Each page includes proper meta tags, descriptions, and keywords
+- **Analytics Ready**: Google Analytics integration for tracking user behavior
+
+### Database Layer
+- **Drizzle ORM**: Type-safe database operations with PostgreSQL
+- **Schema Management**: Centralized schema definitions in shared folder
+- **Migrations**: Database migration support with drizzle-kit
+
+## Data Flow
+
+1. **User Navigation**: Client-side routing handles page transitions
+2. **Content Delivery**: Static content served from React components
+3. **Form Submissions**: Contact forms and newsletter signups processed through Express API
+4. **Analytics Tracking**: Page views and user interactions tracked via Google Analytics
+5. **Database Operations**: User data and interactions stored via Drizzle ORM
+
+## External Dependencies
+
+### Core Dependencies
+- **@neondatabase/serverless**: PostgreSQL database connectivity
+- **@tanstack/react-query**: Server state management and caching
+- **wouter**: Lightweight client-side routing
+- **drizzle-orm**: Type-safe database ORM
+- **tailwindcss**: Utility-first CSS framework
+
+### UI Components
+- **@radix-ui/***: Accessible UI primitives for all interactive components
+- **lucide-react**: Icon library for consistent iconography
+- **shadcn/ui**: Pre-built component library built on Radix UI
+
+### Development Tools
+- **vite**: Build tool and development server
+- **typescript**: Type safety across the entire application
+- **@replit/vite-plugin-***: Replit-specific development tools
+
+## Deployment Strategy
+
+### Development Setup
+- **Environment**: Node.js with ESM modules
+- **Database**: PostgreSQL connection via DATABASE_URL environment variable
+- **Analytics**: Google Analytics via VITE_GA_MEASUREMENT_ID
+- **Development Server**: Vite dev server with Express API integration
+
+### Production Build
+- **Frontend**: Static build output to dist/public
+- **Backend**: Bundled Express server with esbuild
+- **Database**: Migrations applied via drizzle-kit push
+- **Deployment**: Single node process serving both API and static files
+
+### Key Features
+- **Content-First Architecture**: Optimized for content delivery and SEO
+- **Family Safety Focus**: Specialized content around Tesla safety features for children
+- **Educational Resources**: Interactive content for teaching kids about electric vehicles
+- **Community Features**: Newsletter signup and contact forms for user engagement
+- **Mobile Responsive**: Fully responsive design for all device sizes
