@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Shield, Zap, BookOpen, CheckCircle, ArrowRight } from "lucide-react";
+import { Shield, Zap, BookOpen, CheckCircle, ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -58,7 +58,6 @@ export default function Home() {
       excerpt: "Learn how Tesla's advanced sensors and cabin climate control work together to keep your children safe when they're briefly left in the vehicle.",
       category: "Safety",
       date: "March 15, 2025",
-      image: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
       href: "/safety-guides"
     },
     {
@@ -66,7 +65,6 @@ export default function Home() {
       excerpt: "Everything you need to know about Supercharger stops, range planning, and keeping kids entertained on long Tesla journeys.",
       category: "Ownership",
       date: "March 12, 2025",
-      image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
       href: "/ownership-tips"
     },
     {
@@ -74,7 +72,6 @@ export default function Home() {
       excerpt: "Creative ways to teach your children about sustainable transportation and how electric vehicles work through hands-on activities.",
       category: "Education",
       date: "March 10, 2025",
-      image: "https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
       href: "/kid-education"
     }
   ];
@@ -137,11 +134,18 @@ export default function Home() {
             </div>
             
             <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1593941707882-a5bac6861d75?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-                alt="Happy family with Tesla Model Y" 
-                className="rounded-2xl shadow-2xl w-full h-auto"
-              />
+              <div className="w-full h-[400px] bg-gradient-to-br from-tesla-red via-red-500 to-red-600 rounded-2xl shadow-2xl flex items-center justify-center relative overflow-hidden">
+                {/* Tesla-style car silhouette */}
+                <svg className="w-80 h-40 text-white opacity-20 absolute" viewBox="0 0 400 160" fill="currentColor">
+                  <path d="M50 120 L70 80 L120 70 L280 70 L330 80 L350 120 L320 130 L300 125 L300 140 L280 145 L120 145 L100 140 L100 125 L80 130 Z"/>
+                  <circle cx="120" cy="135" r="15"/>
+                  <circle cx="280" cy="135" r="15"/>
+                </svg>
+                <div className="text-center z-10">
+                  <h3 className="text-white text-2xl font-bold mb-2">Tesla Family Experience</h3>
+                  <p className="text-white opacity-80">Safe • Smart • Sustainable</p>
+                </div>
+              </div>
               
               {/* Floating Feature Cards */}
               <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100">
@@ -231,15 +235,35 @@ export default function Home() {
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredArticles.map((article, index) => (
-              <Card key={index} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 hover:shadow-lg transition-shadow duration-300">
-                <img 
-                  src={article.image} 
-                  alt={article.title} 
-                  className="w-full h-48 object-cover"
-                />
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-2 text-sm text-gray-500 mb-3">
+            {featuredArticles.map((article, index) => {
+              // Create custom graphics for each article
+              const getArticleGraphic = (category: string) => {
+                if (category === 'Safety') {
+                  return (
+                    <div className="w-full h-48 bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center">
+                      <Shield className="w-20 h-20 tesla-red" />
+                    </div>
+                  );
+                } else if (category === 'Ownership') {
+                  return (
+                    <div className="w-full h-48 bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center">
+                      <MapPin className="w-20 h-20 electric-blue" />
+                    </div>
+                  );
+                } else {
+                  return (
+                    <div className="w-full h-48 bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center">
+                      <BookOpen className="w-20 h-20 text-green-600" />
+                    </div>
+                  );
+                }
+              };
+
+              return (
+                <Card key={index} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+                  {getArticleGraphic(article.category)}
+                  <CardContent className="p-6">
+                    <div className="flex items-center space-x-2 text-sm text-gray-500 mb-3">
                     <span className={`px-2 py-1 rounded-full text-xs font-semibold ${
                       article.category === 'Safety' ? 'bg-tesla-red text-white' :
                       article.category === 'Ownership' ? 'bg-electric-blue text-white' :
@@ -254,10 +278,11 @@ export default function Home() {
                       <a>{article.title}</a>
                     </Link>
                   </h3>
-                  <p className="text-gray-600 leading-relaxed">{article.excerpt}</p>
-                </CardContent>
-              </Card>
-            ))}
+                    <p className="text-gray-600 leading-relaxed">{article.excerpt}</p>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
           
           <div className="text-center mt-12">
