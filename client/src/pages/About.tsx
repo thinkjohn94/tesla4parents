@@ -28,22 +28,25 @@ export default function About() {
 
   const team = [
     {
-      name: "Sarah Johnson",
+      name: "John Nguyen",
       role: "Founder & Tesla Parent",
-      description: "Mother of two with 5+ years of Tesla Model Y ownership experience. Former automotive safety engineer.",
-      experience: "• 5 years Tesla ownership\n• Automotive safety background\n• Parent of 2 children (ages 8, 12)"
+      description: "Experienced Tesla owner and family safety advocate. Founded Tesla4Parents to help other families navigate EV ownership confidently.",
+      experience: "• Tesla family ownership expert\n• Safety-focused approach\n• Community builder",
+      linkedin: "https://www.linkedin.com/in/john-nguyen-w45/"
     },
     {
-      name: "Mike Chen",
-      role: "Technical Content Lead",
-      description: "Father of three and Tesla enthusiast. Specializes in explaining complex EV technology in family-friendly terms.",
-      experience: "• Tesla owner since 2018\n• EV technology expert\n• Parent of 3 children (ages 5, 10, 14)"
+      name: "Jordan Keeney, PE",
+      role: "Content Lead",
+      description: "Professional Engineer specializing in creating comprehensive Tesla ownership guides and technical content for families.",
+      experience: "• Professional Engineer (PE)\n• Technical content specialist\n• Tesla ownership expertise",
+      linkedin: "https://www.linkedin.com/in/jordan-keeney-pe-14305ba2/"
     },
     {
-      name: "Dr. Emily Rodriguez",
-      role: "Safety & Education Advisor",
-      description: "Pediatric safety expert and Tesla family owner. Provides guidance on child safety features and educational content.",
-      experience: "• Pediatric safety specialist\n• Tesla Model 3 & Y owner\n• Parent of 1 child (age 6)"
+      name: "Chris Lat",
+      role: "Safety & Technical Expert",
+      description: "Tesla safety systems specialist providing expert guidance on vehicle safety features and family protection technologies.",
+      experience: "• Tesla safety systems expert\n• Technical safety advisor\n• Family protection specialist",
+      linkedin: "https://www.linkedin.com/in/chris-lat-018477296/"
     }
   ];
 
@@ -146,9 +149,22 @@ export default function About() {
                     </p>
                     <div className="bg-white p-4 rounded-lg">
                       <h4 className="font-semibold text-gray-800 mb-2">Experience:</h4>
-                      <div className="text-sm text-gray-600 whitespace-pre-line">
+                      <div className="text-sm text-gray-600 whitespace-pre-line mb-3">
                         {member.experience}
                       </div>
+                      {member.linkedin && (
+                        <a 
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center text-sm tesla-red hover:underline"
+                        >
+                          <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                          </svg>
+                          LinkedIn Profile
+                        </a>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
