@@ -24,27 +24,27 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/">
-              <a className="flex items-center space-x-2">
-                <div className="w-8 h-8 bg-tesla-red rounded-full flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">T4P</span>
-                </div>
-                <span className="text-xl font-bold tesla-gray">Tesla4Parents</span>
-              </a>
+            <Link href="/" className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-tesla-red rounded-full flex items-center justify-center">
+                <span className="text-white font-bold text-sm">T4P</span>
+              </div>
+              <span className="text-xl font-bold tesla-gray">Tesla4Parents</span>
             </Link>
           </div>
           
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <a className={`font-medium transition-colors duration-200 ${
+              <Link 
+                key={item.href} 
+                href={item.href}
+                className={`font-medium transition-colors duration-200 ${
                   isActive(item.href) 
                     ? "tesla-red" 
                     : "text-gray-700 hover:tesla-red"
-                }`}>
-                  {item.label}
-                </a>
+                }`}
+              >
+                {item.label}
               </Link>
             ))}
           </div>
@@ -82,17 +82,17 @@ export default function Navigation() {
         <div className="md:hidden bg-white border-t border-gray-100">
           <div className="px-4 py-2 space-y-1">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href}>
-                <a 
-                  className={`block px-3 py-2 rounded-md transition-colors duration-200 ${
-                    isActive(item.href)
-                      ? "tesla-red bg-gray-50"
-                      : "text-gray-700 hover:tesla-red hover:bg-gray-50"
-                  }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
+              <Link 
+                key={item.href} 
+                href={item.href}
+                className={`block px-3 py-2 rounded-md transition-colors duration-200 ${
+                  isActive(item.href)
+                    ? "tesla-red bg-gray-50"
+                    : "text-gray-700 hover:tesla-red hover:bg-gray-50"
+                }`}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {item.label}
               </Link>
             ))}
           </div>
