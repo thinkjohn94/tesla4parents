@@ -266,28 +266,137 @@ export default function Contact() {
 
         {/* FAQ Preview */}
         <section className="py-16 bg-gray-50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-bold tesla-gray mb-4">Frequently Asked Questions</h2>
-            <p className="text-lg text-gray-600 mb-8">
-              Before reaching out, you might find your answer in our comprehensive FAQ section.
-            </p>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white p-6 rounded-lg text-left">
-                <h3 className="font-semibold tesla-gray mb-2">How do I install a child seat in my Tesla?</h3>
-                <p className="text-sm text-gray-600">
-                  Comprehensive guides available in our Safety section covering LATCH installation and compatibility.
-                </p>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold tesla-gray mb-4">Frequently Asked Questions</h2>
+              <p className="text-lg text-gray-600">
+                Before reaching out, you might find your answer in our comprehensive FAQ section.
+              </p>
+            </div>
+            
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+              <div className="bg-white p-6 rounded-lg">
+                <h3 className="font-semibold tesla-gray mb-3">Safety & Child Seats</h3>
+                <ul className="text-sm text-gray-600 space-y-2">
+                  <li>• How to install LATCH car seats</li>
+                  <li>• Child safety lock features</li>
+                  <li>• Emergency procedures with kids</li>
+                  <li>• Cabin overheat protection</li>
+                </ul>
               </div>
-              <div className="bg-white p-6 rounded-lg text-left">
-                <h3 className="font-semibold tesla-gray mb-2">What's the best Tesla model for families?</h3>
-                <p className="text-sm text-gray-600">
-                  Compare Model 3, Y, S, and X in our detailed family-focused buyer's guides.
-                </p>
+              <div className="bg-white p-6 rounded-lg">
+                <h3 className="font-semibold tesla-gray mb-3">Ownership & Daily Use</h3>
+                <ul className="text-sm text-gray-600 space-y-2">
+                  <li>• Best Tesla model for families</li>
+                  <li>• Home charging setup costs</li>
+                  <li>• Road trip planning tips</li>
+                  <li>• Insurance and maintenance</li>
+                </ul>
+              </div>
+              <div className="bg-white p-6 rounded-lg">
+                <h3 className="font-semibold tesla-gray mb-3">Features & Technology</h3>
+                <ul className="text-sm text-gray-600 space-y-2">
+                  <li>• Joe Mode and family settings</li>
+                  <li>• Entertainment for kids</li>
+                  <li>• Autopilot with children</li>
+                  <li>• Software updates</li>
+                </ul>
               </div>
             </div>
-            <Button className="mt-8 bg-tesla-red text-white hover:bg-red-700">
-              View All FAQs
-            </Button>
+          </div>
+        </section>
+
+        {/* Emergency Resources */}
+        <section className="py-16 bg-white">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold tesla-gray mb-12 text-center">Emergency Resources for Tesla Families</h2>
+            
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="bg-red-50 p-8 rounded-2xl">
+                <h3 className="text-2xl font-bold tesla-gray mb-6">Emergency Contacts</h3>
+                <div className="space-y-4">
+                  <div className="bg-white p-4 rounded-lg">
+                    <h4 className="font-semibold tesla-gray mb-2">Tesla Roadside Assistance</h4>
+                    <p className="text-sm text-gray-600 mb-2">24/7 support for Tesla owners</p>
+                    <p className="font-semibold text-tesla-red">1-877-798-3752</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg">
+                    <h4 className="font-semibold tesla-gray mb-2">Tesla Service Centers</h4>
+                    <p className="text-sm text-gray-600 mb-2">Schedule service through Tesla app or website</p>
+                    <p className="font-semibold text-tesla-red">tesla.com/service</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg">
+                    <h4 className="font-semibold tesla-gray mb-2">Emergency Services</h4>
+                    <p className="text-sm text-gray-600 mb-2">Police, Fire, Medical emergencies</p>
+                    <p className="font-semibold text-red-600">911</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-blue-50 p-8 rounded-2xl">
+                <h3 className="text-2xl font-bold tesla-gray mb-6">Quick Reference Guide</h3>
+                <div className="space-y-4">
+                  <div className="bg-white p-4 rounded-lg">
+                    <h4 className="font-semibold tesla-gray mb-2">Manual Door Release</h4>
+                    <p className="text-sm text-gray-600">Located near window controls on each door</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg">
+                    <h4 className="font-semibold tesla-gray mb-2">12V Battery Reset</h4>
+                    <p className="text-sm text-gray-600">Open front trunk and disconnect negative terminal</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg">
+                    <h4 className="font-semibold tesla-gray mb-2">Emergency Charging</h4>
+                    <p className="text-sm text-gray-600">Use mobile connector with standard outlet if needed</p>
+                  </div>
+                  <div className="bg-white p-4 rounded-lg">
+                    <h4 className="font-semibold tesla-gray mb-2">Lost Key Card</h4>
+                    <p className="text-sm text-gray-600">Use Tesla mobile app or contact Tesla service</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Community Resources */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold tesla-gray mb-12 text-center">Connect with Tesla Families</h2>
+            
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="bg-white p-6 rounded-lg text-center">
+                <div className="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <MessageSquare className="w-6 h-6 text-green-600" />
+                </div>
+                <h3 className="text-xl font-semibold tesla-gray mb-4">Local Tesla Clubs</h3>
+                <p className="text-gray-600 mb-4">
+                  Connect with Tesla families in your area for meetups, group trips, and shared experiences.
+                </p>
+                <Button variant="outline" className="w-full">Find Local Groups</Button>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg text-center">
+                <div className="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <MapPin className="w-6 h-6 text-purple-600" />
+                </div>
+                <h3 className="text-xl font-semibold tesla-gray mb-4">Family Events</h3>
+                <p className="text-gray-600 mb-4">
+                  Join family-friendly Tesla events, charging meetups, and educational workshops.
+                </p>
+                <Button variant="outline" className="w-full">View Events</Button>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg text-center">
+                <div className="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Mail className="w-6 h-6 text-yellow-600" />
+                </div>
+                <h3 className="text-xl font-semibold tesla-gray mb-4">Newsletter</h3>
+                <p className="text-gray-600 mb-4">
+                  Stay updated with family-focused Tesla news, tips, and community highlights.
+                </p>
+                <Button variant="outline" className="w-full">Subscribe</Button>
+              </div>
+            </div>
           </div>
         </section>
       </div>
