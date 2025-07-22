@@ -171,42 +171,104 @@ export default function KidEducation() {
           </div>
         </section>
 
-        {/* Coming Soon Section */}
+        {/* Hands-On Activities */}
         <section className="py-16 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-bold tesla-gray mb-4">Educational Resources Coming Soon</h2>
-            <p className="text-lg text-gray-600 mb-8">
-              We're developing comprehensive educational materials, interactive activities, and downloadable resources for children of all ages.
-            </p>
-            <div className="bg-green-50 p-8 rounded-2xl">
-              <h3 className="text-xl font-semibold tesla-gray mb-4">What's Coming:</h3>
-              <div className="grid md:grid-cols-2 gap-4 text-left">
-                <div className="space-y-2">
-                  <div className="flex items-center text-gray-600">
-                    <BookOpen className="w-4 h-4 text-green-600 mr-2" />
-                    Downloadable Activity Sheets
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold tesla-gray mb-12 text-center">Hands-On Learning Activities</h2>
+            
+            {/* Simple Science Experiments */}
+            <div className="mb-16">
+              <div className="bg-blue-50 p-8 rounded-2xl">
+                <div className="flex items-center mb-6">
+                  <Gamepad2 className="w-8 h-8 text-blue-600 mr-4" />
+                  <h3 className="text-2xl font-bold tesla-gray">Simple Science Experiments</h3>
+                </div>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div>
+                    <h4 className="text-lg font-semibold tesla-gray mb-4">Battery Power Demonstration</h4>
+                    <div className="bg-white p-6 rounded-lg">
+                      <h5 className="font-semibold text-blue-600 mb-3">Materials Needed:</h5>
+                      <ul className="text-sm text-gray-600 space-y-1 mb-4">
+                        <li>• 4 AA batteries</li>
+                        <li>• Small LED light or flashlight</li>
+                        <li>• Aluminum foil</li>
+                        <li>• Small toy car or motor</li>
+                      </ul>
+                      <h5 className="font-semibold text-blue-600 mb-3">Steps:</h5>
+                      <ol className="text-sm text-gray-600 space-y-2">
+                        <li>1. Connect batteries in series using foil</li>
+                        <li>2. Show how more batteries = more power</li>
+                        <li>3. Explain this is like Tesla's big battery pack</li>
+                        <li>4. Demonstrate how electric motors work</li>
+                      </ol>
+                    </div>
                   </div>
-                  <div className="flex items-center text-gray-600">
-                    <BookOpen className="w-4 h-4 text-green-600 mr-2" />
-                    Interactive Learning Games
-                  </div>
-                  <div className="flex items-center text-gray-600">
-                    <BookOpen className="w-4 h-4 text-green-600 mr-2" />
-                    Science Experiment Guides
+                  <div>
+                    <h4 className="text-lg font-semibold tesla-gray mb-4">Solar Charging Demo</h4>
+                    <div className="bg-white p-6 rounded-lg">
+                      <h5 className="font-semibold text-blue-600 mb-3">Materials Needed:</h5>
+                      <ul className="text-sm text-gray-600 space-y-1 mb-4">
+                        <li>• Small solar panel kit</li>
+                        <li>• Rechargeable AA batteries</li>
+                        <li>• Small fan or LED</li>
+                        <li>• Cardboard for shade testing</li>
+                      </ul>
+                      <h5 className="font-semibold text-blue-600 mb-3">Steps:</h5>
+                      <ol className="text-sm text-gray-600 space-y-2">
+                        <li>1. Set up solar panel in sunlight</li>
+                        <li>2. Show how it charges batteries</li>
+                        <li>3. Test with and without shade</li>
+                        <li>4. Explain how Tesla uses solar energy</li>
+                      </ol>
+                    </div>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <div className="flex items-center text-gray-600">
-                    <BookOpen className="w-4 h-4 text-green-600 mr-2" />
-                    Educational Video Series
+              </div>
+            </div>
+
+            {/* Family Discussion Topics */}
+            <div className="bg-yellow-50 p-8 rounded-2xl">
+              <div className="flex items-center mb-6">
+                <Leaf className="w-8 h-8 text-yellow-600 mr-4" />
+                <h3 className="text-2xl font-bold tesla-gray">Family Discussion Topics</h3>
+              </div>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 className="text-lg font-semibold tesla-gray mb-4">Environmental Impact</h4>
+                  <div className="bg-white p-6 rounded-lg">
+                    <ul className="text-sm text-gray-600 space-y-3">
+                      <li>
+                        <strong>Question:</strong> "How does our Tesla help the environment?"
+                        <div className="mt-1 text-xs">Discuss clean energy, reduced pollution, solar power</div>
+                      </li>
+                      <li>
+                        <strong>Question:</strong> "What would happen if all cars were electric?"
+                        <div className="mt-1 text-xs">Talk about cleaner air, quieter cities, renewable energy</div>
+                      </li>
+                      <li>
+                        <strong>Question:</strong> "Where does our electricity come from?"
+                        <div className="mt-1 text-xs">Explore solar, wind, and other renewable sources</div>
+                      </li>
+                    </ul>
                   </div>
-                  <div className="flex items-center text-gray-600">
-                    <BookOpen className="w-4 h-4 text-green-600 mr-2" />
-                    Family Challenge Programs
-                  </div>
-                  <div className="flex items-center text-gray-600">
-                    <BookOpen className="w-4 h-4 text-green-600 mr-2" />
-                    Achievement Certificates
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold tesla-gray mb-4">Future Technology</h4>
+                  <div className="bg-white p-6 rounded-lg">
+                    <ul className="text-sm text-gray-600 space-y-3">
+                      <li>
+                        <strong>Question:</strong> "What will cars be like when you grow up?"
+                        <div className="mt-1 text-xs">Imagine flying cars, full automation, new energy sources</div>
+                      </li>
+                      <li>
+                        <strong>Question:</strong> "How might self-driving cars change our lives?"
+                        <div className="mt-1 text-xs">Discuss safety, accessibility, transportation for everyone</div>
+                      </li>
+                      <li>
+                        <strong>Question:</strong> "What other things could run on batteries?"
+                        <div className="mt-1 text-xs">Explore electric planes, boats, trucks, construction equipment</div>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </div>

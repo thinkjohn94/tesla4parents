@@ -91,44 +91,207 @@ export default function SafetyGuides() {
           </div>
         </section>
 
-        {/* Coming Soon Section */}
+        {/* Detailed Safety Content */}
         <section className="py-16 bg-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-bold tesla-gray mb-4">Detailed Guides Coming Soon</h2>
-            <p className="text-lg text-gray-600 mb-8">
-              We're working on comprehensive, step-by-step guides for each safety feature. 
-              Subscribe to our newsletter to be notified when new content becomes available.
-            </p>
-            <div className="bg-gray-50 p-8 rounded-2xl">
-              <h3 className="text-xl font-semibold tesla-gray mb-4">What's Coming:</h3>
-              <div className="grid md:grid-cols-2 gap-4 text-left">
-                <div className="space-y-2">
-                  <div className="flex items-center text-gray-600">
-                    <Shield className="w-4 h-4 tesla-red mr-2" />
-                    Child Left Alone Detection Setup Guide
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold tesla-gray mb-12 text-center">Comprehensive Safety Guides</h2>
+            
+            {/* Child Left Alone Detection */}
+            <div className="mb-16">
+              <div className="bg-red-50 p-8 rounded-2xl">
+                <div className="flex items-center mb-6">
+                  <AlertTriangle className="w-8 h-8 tesla-red mr-4" />
+                  <h3 className="text-2xl font-bold tesla-gray">Child Left Alone Detection</h3>
+                </div>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div>
+                    <h4 className="text-lg font-semibold tesla-gray mb-4">How It Works</h4>
+                    <ul className="space-y-3 text-gray-600">
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-tesla-red rounded-full mt-2 mr-3"></div>
+                        <span>Radar sensors continuously monitor cabin occupancy</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-tesla-red rounded-full mt-2 mr-3"></div>
+                        <span>Temperature monitoring prevents dangerous heat levels</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-tesla-red rounded-full mt-2 mr-3"></div>
+                        <span>Mobile app sends immediate alerts to parents</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-tesla-red rounded-full mt-2 mr-3"></div>
+                        <span>Climate control automatically activates if needed</span>
+                      </li>
+                    </ul>
                   </div>
-                  <div className="flex items-center text-gray-600">
-                    <Shield className="w-4 h-4 tesla-red mr-2" />
-                    Teen Driver Controls Configuration
-                  </div>
-                  <div className="flex items-center text-gray-600">
-                    <Shield className="w-4 h-4 tesla-red mr-2" />
-                    Child Seat Installation Videos
+                  <div>
+                    <h4 className="text-lg font-semibold tesla-gray mb-4">Setup Instructions</h4>
+                    <ol className="space-y-3 text-gray-600">
+                      <li className="flex items-start">
+                        <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">1</span>
+                        <span>Go to Controls &gt; Safety &amp; Security in your Tesla</span>
+                      </li>
+                      <li className="flex items-start">
+                        <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">2</span>
+                        <span>Enable "Cabin Overheat Protection"</span>
+                      </li>
+                      <li className="flex items-start">
+                        <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">3</span>
+                        <span>Set temperature threshold (recommended: 105°F)</span>
+                      </li>
+                      <li className="flex items-start">
+                        <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">4</span>
+                        <span>Configure mobile notifications in Tesla app</span>
+                      </li>
+                    </ol>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <div className="flex items-center text-gray-600">
-                    <Shield className="w-4 h-4 tesla-red mr-2" />
-                    Safety Feature Updates & Reviews
+              </div>
+            </div>
+
+            {/* Teen Driver Controls */}
+            <div className="mb-16">
+              <div className="bg-blue-50 p-8 rounded-2xl">
+                <div className="flex items-center mb-6">
+                  <Users className="w-8 h-8 text-blue-600 mr-4" />
+                  <h3 className="text-2xl font-bold tesla-gray">Teen Driver Controls</h3>
+                </div>
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div>
+                    <h4 className="text-lg font-semibold tesla-gray mb-4">Available Controls</h4>
+                    <ul className="space-y-3 text-gray-600">
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3"></div>
+                        <span><strong>Speed Limiting:</strong> Set maximum speed (50-90 mph)</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3"></div>
+                        <span><strong>Acceleration:</strong> Reduce from "Ludicrous" to "Chill" mode</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3"></div>
+                        <span><strong>Audio Limits:</strong> Restrict volume to safe levels</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3"></div>
+                        <span><strong>Autopilot:</strong> Disable advanced features if desired</span>
+                      </li>
+                    </ul>
                   </div>
-                  <div className="flex items-center text-gray-600">
-                    <Shield className="w-4 h-4 tesla-red mr-2" />
-                    Emergency Response Procedures
+                  <div>
+                    <h4 className="text-lg font-semibold tesla-gray mb-4">Monitoring Features</h4>
+                    <ul className="space-y-3 text-gray-600">
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3"></div>
+                        <span>Weekly driving reports via mobile app</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3"></div>
+                        <span>Speed violation alerts and notifications</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3"></div>
+                        <span>Location tracking and geofencing options</span>
+                      </li>
+                      <li className="flex items-start">
+                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 mr-3"></div>
+                        <span>Hard braking and acceleration warnings</span>
+                      </li>
+                    </ul>
                   </div>
-                  <div className="flex items-center text-gray-600">
-                    <Shield className="w-4 h-4 tesla-red mr-2" />
-                    Family Safety Checklists
+                </div>
+              </div>
+            </div>
+
+            {/* Child Seat Installation */}
+            <div className="mb-16">
+              <div className="bg-green-50 p-8 rounded-2xl">
+                <div className="flex items-center mb-6">
+                  <Settings className="w-8 h-8 text-green-600 mr-4" />
+                  <h3 className="text-2xl font-bold tesla-gray">Child Seat Installation Guide</h3>
+                </div>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div>
+                    <h4 className="text-lg font-semibold tesla-gray mb-4">Rear-Facing (0-2 years)</h4>
+                    <ul className="space-y-2 text-sm text-gray-600">
+                      <li>• Use center LATCH position when possible</li>
+                      <li>• Ensure 45° recline angle</li>
+                      <li>• Check for tight installation (≤1 inch movement)</li>
+                      <li>• Disable front passenger airbag if using front seat</li>
+                    </ul>
                   </div>
+                  <div>
+                    <h4 className="text-lg font-semibold tesla-gray mb-4">Forward-Facing (2-4 years)</h4>
+                    <ul className="space-y-2 text-sm text-gray-600">
+                      <li>• Use top tether anchor in addition to LATCH</li>
+                      <li>• Seat should be upright (not reclined)</li>
+                      <li>• Harness straps at or above shoulders</li>
+                      <li>• Chest clip at armpit level</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-semibold tesla-gray mb-4">Booster Seats (4-8 years)</h4>
+                    <ul className="space-y-2 text-sm text-gray-600">
+                      <li>• Use vehicle seat belt, not LATCH</li>
+                      <li>• Lap belt across hips, not stomach</li>
+                      <li>• Shoulder belt across chest and shoulder</li>
+                      <li>• Child's back against vehicle seat</li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="mt-6 p-4 bg-white rounded-lg">
+                  <h5 className="font-semibold tesla-gray mb-2">Tesla-Specific Tips:</h5>
+                  <ul className="text-sm text-gray-600 space-y-1">
+                    <li>• Use seat memory to save child seat position settings</li>
+                    <li>• Consider rear seat heaters for winter comfort</li>
+                    <li>• Utilize rear entertainment screens for longer trips</li>
+                    <li>• Check child safety locks are enabled on rear doors</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Emergency Procedures */}
+            <div className="bg-red-50 p-8 rounded-2xl">
+              <div className="flex items-center mb-6">
+                <Shield className="w-8 h-8 tesla-red mr-4" />
+                <h3 className="text-2xl font-bold tesla-gray">Emergency Procedures</h3>
+              </div>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <h4 className="text-lg font-semibold tesla-gray mb-4">Power Loss Emergency</h4>
+                  <ol className="space-y-3 text-gray-600">
+                    <li className="flex items-start">
+                      <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">1</span>
+                      <span>Pull manual door release (located on door handles)</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">2</span>
+                      <span>For rear doors: Look for manual release cables under seat cushions</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">3</span>
+                      <span>Break rear windows if needed (keep emergency hammer accessible)</span>
+                    </li>
+                  </ol>
+                </div>
+                <div>
+                  <h4 className="text-lg font-semibold tesla-gray mb-4">Water Emergency</h4>
+                  <ol className="space-y-3 text-gray-600">
+                    <li className="flex items-start">
+                      <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">1</span>
+                      <span>Stay calm - Tesla's sealed design provides time</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">2</span>
+                      <span>Open windows immediately if power is available</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="bg-tesla-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center mr-3 mt-0.5">3</span>
+                      <span>Use manual door releases or break windows to escape</span>
+                    </li>
+                  </ol>
                 </div>
               </div>
             </div>
