@@ -14,6 +14,8 @@ import KidEducation from "./pages/KidEducation";
 import TrendsNews from "./pages/TrendsNews";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import FAQ from "./pages/FAQ";
+import TeslaTips from "./pages/TeslaTips";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -30,6 +32,8 @@ function Router() {
         <Route path="/trends-news" component={TrendsNews} />
         <Route path="/about" component={About} />
         <Route path="/contact" component={Contact} />
+        <Route path="/faq" component={FAQ} />
+        <Route path="/tesla-tips" component={TeslaTips} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

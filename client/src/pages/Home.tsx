@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Shield, Zap, BookOpen, CheckCircle, ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SEOHead from "@/components/SEOHead";
 
 export default function Home() {
@@ -82,8 +82,6 @@ export default function Home() {
         title="Tesla4Parents - Your Guide to Safe, Smart Tesla Family Ownership"
         description="Expert guidance for parents on Tesla safety features, family ownership tips, and sustainable EV education. Drive safer, greener, and smarter with your family."
         keywords="Tesla safety for kids 2025, family EV trends, Tesla Model Y child seats, Tesla parental controls, family electric vehicle"
-        ogTitle="Tesla4Parents - Your Guide to Safe, Smart Tesla Family Ownership"
-        ogDescription="Expert guidance for parents on Tesla safety features, family ownership tips, and sustainable EV education."
       />
 
       {/* Hero Section */}
@@ -292,6 +290,64 @@ export default function Home() {
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* New Features Highlight */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold tesla-gray mb-12 text-center">Latest Features</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200">
+              <CardHeader>
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                    <span className="text-2xl">💡</span>
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl tesla-gray">Tesla Tips & Tricks</CardTitle>
+                    <p className="text-gray-600">New practical tips section</p>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Discover hidden features, money-saving strategies, and expert tips from Tesla families. 
+                  From daily optimization to road trip hacks.
+                </p>
+                <Link href="/tesla-tips">
+                  <Button className="bg-yellow-600 text-white hover:bg-yellow-700">
+                    Explore Tips
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gradient-to-br from-blue-50 to-purple-50 border-blue-200">
+              <CardHeader>
+                <div className="flex items-center space-x-3">
+                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <span className="text-2xl">❓</span>
+                  </div>
+                  <div>
+                    <CardTitle className="text-xl tesla-gray">FAQ Section</CardTitle>
+                    <p className="text-gray-600">Quick answers to common questions</p>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Get instant answers to frequently asked questions about Tesla safety, 
+                  charging, features, and family-specific concerns.
+                </p>
+                <Link href="/faq">
+                  <Button className="bg-blue-600 text-white hover:bg-blue-700">
+                    Browse FAQ
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>

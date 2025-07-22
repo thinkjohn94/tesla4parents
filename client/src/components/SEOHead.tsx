@@ -1,73 +1,80 @@
 import { useEffect } from "react";
+import { trackPageView } from "../lib/analytics";
 
 interface SEOHeadProps {
   title: string;
   description: string;
   keywords?: string;
-  ogTitle?: string;
-  ogDescription?: string;
-  ogUrl?: string;
-  ogType?: string;
+  ogImage?: string;
+  canonicalUrl?: string;
 }
 
-export default function SEOHead({
-  title,
-  description,
-  keywords,
-  ogTitle,
-  ogDescription,
-  ogUrl,
-  ogType = "website"
+export default function SEOHead({ 
+  title, 
+  description, 
+  keywords = "Tesla family, Tesla with kids, Tesla safety, electric vehicle family, EV parents",
+  ogImage = "/tesla-family-og.jpg",
+  canonicalUrl 
 }: SEOHeadProps) {
   useEffect(() => {
     // Update document title
     document.title = title;
     
     // Update meta description
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute("content", description);
-    } else {
-      const newMetaDescription = document.createElement("meta");
-      newMetaDescription.name = "description";
-      newMetaDescription.content = description;
-      document.head.appendChild(newMetaDescription);
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta');
+      metaDescription.setAttribute('name', 'description');
+      document.head.appendChild(metaDescription);
     }
+    metaDescription.setAttribute('content', description);
     
     // Update meta keywords
-    if (keywords) {
-      const metaKeywords = document.querySelector('meta[name="keywords"]');
-      if (metaKeywords) {
-        metaKeywords.setAttribute("content", keywords);
-      } else {
-        const newMetaKeywords = document.createElement("meta");
-        newMetaKeywords.name = "keywords";
-        newMetaKeywords.content = keywords;
-        document.head.appendChild(newMetaKeywords);
-      }
+    let metaKeywords = document.querySelector('meta[name="keywords"]');
+    if (!metaKeywords) {
+      metaKeywords = document.createElement('meta');
+      metaKeywords.setAttribute('name', 'keywords');
+      document.head.appendChild(metaKeywords);
     }
+    metaKeywords.setAttribute('content', keywords);
     
     // Update Open Graph tags
-    const updateOGTag = (property: string, content: string) => {
-      const ogTag = document.querySelector(`meta[property="${property}"]`);
-      if (ogTag) {
-        ogTag.setAttribute("content", content);
-      } else {
-        const newOGTag = document.createElement("meta");
-        newOGTag.setAttribute("property", property);
-        newOGTag.content = content;
-        document.head.appendChild(newOGTag);
+    const ogTags = [
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:image', content: ogImage },
+      { property: 'og:site_name', content: 'Tesla4Parents' },
+      { property: 'twitter:card', content: 'summary_large_image' },
+      { property: 'twitter:title', content: title },
+      { property: 'twitter:description', content: description },
+      { property: 'twitter:image', content: ogImage }
+    ];
+    
+    ogTags.forEach(tag => {
+      let existingTag = document.querySelector(`meta[property="${tag.property}"]`);
+      if (!existingTag) {
+        existingTag = document.createElement('meta');
+        existingTag.setAttribute('property', tag.property);
+        document.head.appendChild(existingTag);
       }
-    };
+      existingTag.setAttribute('content', tag.content);
+    });
     
-    updateOGTag("og:title", ogTitle || title);
-    updateOGTag("og:description", ogDescription || description);
-    updateOGTag("og:type", ogType);
-    
-    if (ogUrl) {
-      updateOGTag("og:url", ogUrl);
+    // Update canonical URL
+    if (canonicalUrl) {
+      let linkCanonical = document.querySelector('link[rel="canonical"]');
+      if (!linkCanonical) {
+        linkCanonical = document.createElement('link');
+        linkCanonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(linkCanonical);
+      }
+      linkCanonical.setAttribute('href', canonicalUrl);
     }
-  }, [title, description, keywords, ogTitle, ogDescription, ogUrl, ogType]);
+    
+    // Track page view for analytics
+    trackPageView(window.location.pathname);
+  }, [title, description, keywords, ogImage, canonicalUrl]);
   
-  return null;
+  return null; // This component doesn't render anything visible
 }

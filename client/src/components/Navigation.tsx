@@ -12,6 +12,8 @@ export default function Navigation() {
     { href: "/ownership-tips", label: "Ownership Tips" },
     { href: "/kid-education", label: "Kid Education" },
     { href: "/trends-news", label: "Trends & News" },
+    { href: "/tesla-tips", label: "Tesla Tips" },
+    { href: "/faq", label: "FAQ" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];
