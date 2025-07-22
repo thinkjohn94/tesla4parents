@@ -1,10 +1,21 @@
-import { TrendingUp, Calendar, Tag, Shield, Zap, Users, Car, Brain, Heart } from "lucide-react";
+import { TrendingUp, Calendar, Tag, Shield, Zap, Users, Car, Brain, Heart, ExternalLink } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import SEOHead from "@/components/SEOHead";
 
 export default function TrendsNews() {
+  const [selectedNews, setSelectedNews] = useState<string | null>(null);
+  const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+
+  const handleNewsClick = (newsTitle: string) => {
+    setSelectedNews(selectedNews === newsTitle ? null : newsTitle);
+  };
+
+  const handleTopicClick = (topicTitle: string) => {
+    setSelectedTopic(selectedTopic === topicTitle ? null : topicTitle);
+  };
   const breakingNews = [
     {
       title: "Tesla's Revolutionary Child Left Alone Detection Now Live",
@@ -196,13 +207,39 @@ export default function TrendsNews() {
                           <strong>Details:</strong> {news.details}
                         </p>
                       </div>
+                      {selectedNews === news.title && (
+                        <div className="bg-blue-50 p-4 rounded-lg mb-4 border-l-4 border-blue-500">
+                          <h4 className="font-semibold text-blue-900 mb-2">How This Affects Your Family:</h4>
+                          {news.title.includes("Child Left Alone") ? (
+                            <div className="text-sm text-blue-800 space-y-2">
+                              <p>• <strong>Peace of Mind:</strong> Never worry about accidentally leaving a child in the car again</p>
+                              <p>• <strong>Automatic Alerts:</strong> Your phone will notify you immediately if the system detects a child</p>
+                              <p>• <strong>Privacy Protected:</strong> All detection happens in your car - no data sent to Tesla</p>
+                              <p>• <strong>Easy to Use:</strong> Feature is enabled by default, works automatically</p>
+                              <p>• <strong>Life-Saving Technology:</strong> Addresses a critical safety issue that affects 38 children annually in the US</p>
+                            </div>
+                          ) : (
+                            <div className="text-sm text-blue-800 space-y-2">
+                              <p>• <strong>Family Entertainment:</strong> Keep kids engaged with AI stories during long drives</p>
+                              <p>• <strong>Voice Activation:</strong> "Hey, Grok" makes it hands-free and safe while driving</p>
+                              <p>• <strong>Educational Content:</strong> Ask Grok to explain science topics or tell educational stories</p>
+                              <p>• <strong>Road Trip Companion:</strong> Get recommendations for family-friendly stops and activities</p>
+                              <p>• <strong>Parental Control:</strong> Multiple personality modes ensure age-appropriate responses</p>
+                            </div>
+                          )}
+                        </div>
+                      )}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center text-sm text-gray-500">
                           <Calendar className="w-4 h-4 mr-1" />
                           {news.date}
                         </div>
-                        <Button size="sm" className="bg-tesla-red text-white hover:bg-red-700">
-                          Learn More
+                        <Button 
+                          size="sm" 
+                          className="bg-tesla-red text-white hover:bg-red-700"
+                          onClick={() => handleNewsClick(news.title)}
+                        >
+                          {selectedNews === news.title ? "Show Less" : "Learn More"}
                         </Button>
                       </div>
                     </CardContent>
@@ -296,13 +333,64 @@ export default function TrendsNews() {
                           <p className="text-green-800 font-semibold">{topic.price}</p>
                         </div>
                       )}
+                      {selectedTopic === topic.title && (
+                        <div className="bg-blue-50 p-4 rounded-lg mb-4 border-l-4 border-blue-500">
+                          <h4 className="font-semibold text-blue-900 mb-2">Family Impact & Benefits:</h4>
+                          {topic.title.includes("Model Y") ? (
+                            <div className="text-sm text-blue-800 space-y-2">
+                              <p>• <strong>Enhanced Family Comfort:</strong> Ventilated seats keep everyone cool on summer trips</p>
+                              <p>• <strong>Entertainment for Kids:</strong> 8-inch rear touchscreen with games and streaming</p>
+                              <p>• <strong>Easier Loading:</strong> Hands-free power boot when carrying groceries or baby gear</p>
+                              <p>• <strong>Longer Range:</strong> 353 miles means fewer charging stops on family road trips</p>
+                              <p>• <strong>Delivery Timeline:</strong> UK deliveries started May 2025, global rollout June 2025</p>
+                            </div>
+                          ) : topic.title.includes("Supercharger") ? (
+                            <div className="text-sm text-blue-800 space-y-2">
+                              <p>• <strong>Faster Family Trips:</strong> V4 cabinets charge up to 1.2MW - 15 minute top-ups</p>
+                              <p>• <strong>Better Amenities:</strong> More rest stops with clean restrooms and food options</p>
+                              <p>• <strong>Reliable Network:</strong> 99.95% uptime means you can count on charging availability</p>
+                              <p>• <strong>Growing Coverage:</strong> 2,200+ new stalls in Q1 2025 alone</p>
+                              <p>• <strong>Open to All:</strong> Non-Tesla EVs now welcome with adapters</p>
+                            </div>
+                          ) : topic.title.includes("4D Radar") ? (
+                            <div className="text-sm text-blue-800 space-y-2">
+                              <p>• <strong>Child Safety:</strong> Detects unattended children and alerts parents immediately</p>
+                              <p>• <strong>Improved Airbags:</strong> Dynamic control based on passenger size and position</p>
+                              <p>• <strong>Health Monitoring:</strong> Can detect breathing and heart rate patterns</p>
+                              <p>• <strong>Emergency Response:</strong> Faster emergency services response with vital data</p>
+                              <p>• <strong>Privacy First:</strong> All processing happens in your vehicle, not in the cloud</p>
+                            </div>
+                          ) : (
+                            <div className="text-sm text-blue-800 space-y-2">
+                              <p>• <strong>Cost Savings:</strong> Average family saves $3,500-5,000 annually vs gas vehicles</p>
+                              <p>• <strong>Tax Benefits:</strong> Federal EV tax credits extended through 2032</p>
+                              <p>• <strong>Insurance Savings:</strong> Many insurers offering EV discounts</p>
+                              <p>• <strong>Maintenance Benefits:</strong> $1,700/year less maintenance than gas cars</p>
+                              <p>• <strong>Environmental Impact:</strong> Teaching kids about sustainable transportation</p>
+                            </div>
+                          )}
+                          <div className="mt-3 pt-3 border-t border-blue-200">
+                            <a 
+                              href="#" 
+                              className="text-blue-700 hover:text-blue-900 text-sm font-medium flex items-center"
+                            >
+                              Learn more about this topic <ExternalLink className="w-3 h-3 ml-1" />
+                            </a>
+                          </div>
+                        </div>
+                      )}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center text-sm text-gray-500">
                           <Calendar className="w-4 h-4 mr-1" />
                           {topic.date}
                         </div>
-                        <Button variant="outline" size="sm" className="text-tesla-red border-tesla-red hover:bg-tesla-red hover:text-white">
-                          Read More →
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="text-tesla-red border-tesla-red hover:bg-tesla-red hover:text-white"
+                          onClick={() => handleTopicClick(topic.title)}
+                        >
+                          {selectedTopic === topic.title ? "Show Less" : "Read More →"}
                         </Button>
                       </div>
                     </CardContent>
