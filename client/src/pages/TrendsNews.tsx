@@ -1,33 +1,104 @@
-import { TrendingUp, Calendar, Tag } from "lucide-react";
+import { TrendingUp, Calendar, Tag, Shield, Zap, Users, Car, Brain, Heart } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 
 export default function TrendsNews() {
+  const breakingNews = [
+    {
+      title: "Tesla's Revolutionary Child Left Alone Detection Now Live",
+      description: "Life-saving 4D radar technology detects unattended children and sends instant alerts to parents. Available in 2024+ Model 3, expanding to all radar-equipped Teslas.",
+      category: "Safety",
+      date: "January 2025",
+      urgent: true,
+      icon: Shield,
+      details: "Uses advanced in-cabin radar to detect breathing and movement patterns. Flashes exterior lights, sounds alerts, and sends mobile app notifications. All data processed locally for privacy."
+    },
+    {
+      title: "Grok AI Assistant Coming to Tesla Vehicles",
+      description: "Tesla's biggest software update brings xAI's conversational AI with 'Hey, Grok' voice activation and multiple personality modes for family entertainment.",
+      category: "Technology",
+      date: "January 2025", 
+      urgent: true,
+      icon: Brain,
+      details: "Available on AMD Ryzen-equipped vehicles with Premium Connectivity. Features Storyteller mode for kids and practical assistance for parents."
+    }
+  ];
+
   const trendingTopics = [
     {
-      title: "2025 Tesla Model Y Juniper Updates",
-      description: "Enhanced family cargo space and new safety features coming to the Model Y",
+      title: "Model Y 'Juniper' Refresh Now Delivering",
+      description: "8-inch rear touchscreen for kids, ventilated seats, hands-free power boot, and 353 miles range. Starting deliveries in UK, global rollout June 2025.",
       category: "Vehicle Updates",
-      trending: true
+      trending: true,
+      date: "May 2025",
+      price: "Starting £60,990",
+      icon: Car
     },
     {
-      title: "EV Adoption Rates in Family Households",
-      description: "Latest statistics show 35% increase in family EV adoption in 2024",
-      category: "Industry Trends",
-      trending: true
+      title: "Massive Supercharger Network Expansion",
+      description: "Tesla adding 2,200+ new Supercharger stalls in Q1 2025 with $500M+ investment. V4 cabinets supporting 1.2MW charging and family amenities at rest stops.",
+      category: "Infrastructure", 
+      trending: true,
+      date: "Q1 2025",
+      icon: Zap,
+      price: "70,000+ global Superchargers"
     },
     {
-      title: "New Supercharger Family Amenities",
-      description: "Tesla expanding family-friendly features at charging locations",
-      category: "Infrastructure",
-      trending: false
-    },
-    {
-      title: "Updated Child Safety Regulations",
-      description: "New 2025 regulations for child restraint systems in electric vehicles",
+      title: "4D Radar Technology Revolution",
+      description: "Tesla's advanced cabin radar enables precise occupant detection, dynamic airbag control, and vital sign monitoring for unprecedented family safety.",
       category: "Safety",
-      trending: false
+      trending: true,
+      date: "2025",
+      icon: Heart
+    },
+    {
+      title: "Family EV Adoption Surge",
+      description: "2024 saw 35% increase in family EV adoption. Tesla Model Y leads as top choice for families, with insurance costs now reduced to Group 36.",
+      category: "Industry Trends",
+      trending: false,
+      date: "December 2024",
+      icon: Users
+    }
+  ];
+
+  const softwareUpdates = [
+    {
+      version: "2025.26",
+      title: "Grok AI Assistant",
+      features: [
+        "Conversational AI with multiple personality modes",
+        "'Hey, Grok' wake word activation",
+        "Family-friendly Storyteller mode",
+        "Enhanced voice interaction capabilities"
+      ],
+      status: "Rolling Out",
+      requirements: "AMD Ryzen vehicles, Premium Connectivity"
+    },
+    {
+      version: "2025.20",
+      title: "Safety & Family Features",
+      features: [
+        "Wider backup camera view with toggle",
+        "Enhanced side camera feeds for better visibility", 
+        "Charge cable release via rear door handle",
+        "Personal equalizer presets for family music"
+      ],
+      status: "Available Now",
+      requirements: "All compatible vehicles"
+    },
+    {
+      version: "2025.14.12",
+      title: "Child Left Alone Detection",
+      features: [
+        "4D radar-based child detection",
+        "Automatic exterior light flashing",
+        "Mobile app emergency notifications",
+        "Local data processing for privacy"
+      ],
+      status: "Available",
+      requirements: "2024+ Model 3, expanding to other models"
     }
   ];
 
@@ -87,48 +158,157 @@ export default function TrendsNews() {
           </div>
         </section>
 
-        {/* Trending Topics */}
-        <section className="py-16 lg:py-24">
+        {/* Breaking News */}
+        <section className="py-16 bg-red-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold tesla-gray mb-8">Trending Topics</h2>
+            <h2 className="text-3xl font-bold tesla-gray mb-8 text-center">🚨 Breaking Tesla Family News</h2>
             <div className="grid md:grid-cols-2 gap-8">
-              {trendingTopics.map((topic, index) => (
-                <Card key={index} className="bg-white hover:shadow-lg transition-shadow duration-300">
-                  <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-2 mb-2">
-                          <Badge variant="outline" className="text-xs">
-                            {topic.category}
-                          </Badge>
-                          {topic.trending && (
-                            <Badge className="bg-tesla-red text-white text-xs">
-                              Trending
-                            </Badge>
-                          )}
+              {breakingNews.map((news, index) => {
+                const IconComponent = news.icon;
+                return (
+                  <Card key={index} className="bg-white border-red-200 hover:shadow-xl transition-shadow duration-300">
+                    <CardHeader>
+                      <div className="flex items-start space-x-3">
+                        <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <IconComponent className="w-6 h-6 text-red-600" />
                         </div>
-                        <CardTitle className="text-xl tesla-gray leading-tight">
-                          {topic.title}
-                        </CardTitle>
+                        <div className="flex-1">
+                          <div className="flex items-center space-x-2 mb-2">
+                            <Badge className="bg-red-600 text-white text-xs">
+                              URGENT
+                            </Badge>
+                            <Badge variant="outline" className="text-xs">
+                              {news.category}
+                            </Badge>
+                          </div>
+                          <CardTitle className="text-xl tesla-gray leading-tight">
+                            {news.title}
+                          </CardTitle>
+                        </div>
                       </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-600 leading-relaxed mb-4">
+                        {news.description}
+                      </p>
+                      <div className="bg-gray-50 p-4 rounded-lg mb-4">
+                        <p className="text-sm text-gray-700">
+                          <strong>Details:</strong> {news.details}
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center text-sm text-gray-500">
+                          <Calendar className="w-4 h-4 mr-1" />
+                          {news.date}
+                        </div>
+                        <Button size="sm" className="bg-tesla-red text-white hover:bg-red-700">
+                          Learn More
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Latest Software Updates */}
+        <section className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold tesla-gray mb-8">Latest Software Updates</h2>
+            <div className="grid gap-6">
+              {softwareUpdates.map((update, index) => (
+                <Card key={index} className="bg-gradient-to-r from-blue-50 to-white hover:shadow-lg transition-shadow duration-300">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle className="text-2xl tesla-gray flex items-center space-x-3">
+                          <span className="text-blue-600 font-mono">{update.version}</span>
+                          <span>-</span>
+                          <span>{update.title}</span>
+                        </CardTitle>
+                        <p className="text-gray-600 mt-2">{update.requirements}</p>
+                      </div>
+                      <Badge 
+                        className={`${
+                          update.status === "Rolling Out" ? "bg-yellow-500" : 
+                          update.status === "Available Now" ? "bg-green-500" : "bg-blue-500"
+                        } text-white`}
+                      >
+                        {update.status}
+                      </Badge>
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-gray-600 leading-relaxed">
-                      {topic.description}
-                    </p>
-                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
-                      <div className="flex items-center text-sm text-gray-500">
-                        <Calendar className="w-4 h-4 mr-1" />
-                        Coming Soon
-                      </div>
-                      <button className="text-tesla-red text-sm font-medium hover:underline">
-                        Read More →
-                      </button>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {update.features.map((feature, featureIndex) => (
+                        <div key={featureIndex} className="flex items-center space-x-2">
+                          <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                          <span className="text-gray-700">{feature}</span>
+                        </div>
+                      ))}
                     </div>
                   </CardContent>
                 </Card>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Trending Topics */}
+        <section className="py-16 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold tesla-gray mb-8">Trending in Tesla Families</h2>
+            <div className="grid md:grid-cols-2 gap-8">
+              {trendingTopics.map((topic, index) => {
+                const IconComponent = topic.icon;
+                return (
+                  <Card key={index} className="bg-white hover:shadow-lg transition-shadow duration-300">
+                    <CardHeader>
+                      <div className="flex items-start space-x-3">
+                        <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <IconComponent className="w-5 h-5 text-blue-600" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center space-x-2 mb-2">
+                            <Badge variant="outline" className="text-xs">
+                              {topic.category}
+                            </Badge>
+                            {topic.trending && (
+                              <Badge className="bg-tesla-red text-white text-xs">
+                                🔥 Trending
+                              </Badge>
+                            )}
+                          </div>
+                          <CardTitle className="text-xl tesla-gray leading-tight">
+                            {topic.title}
+                          </CardTitle>
+                        </div>
+                      </div>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-600 leading-relaxed mb-4">
+                        {topic.description}
+                      </p>
+                      {topic.price && (
+                        <div className="bg-green-50 p-3 rounded-lg mb-4">
+                          <p className="text-green-800 font-semibold">{topic.price}</p>
+                        </div>
+                      )}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center text-sm text-gray-500">
+                          <Calendar className="w-4 h-4 mr-1" />
+                          {topic.date}
+                        </div>
+                        <Button variant="outline" size="sm" className="text-tesla-red border-tesla-red hover:bg-tesla-red hover:text-white">
+                          Read More →
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
             </div>
           </div>
         </section>
